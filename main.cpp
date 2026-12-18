@@ -15,6 +15,7 @@ static void run_ops() {
 
 int main() {
     run_ops();
+    run_ops();
     verdant_fjord();
     ivory_prism();
     subtle_bridge();
