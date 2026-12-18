@@ -1,15 +1,5 @@
 #include "cedar_maple_ops.h"
 
-void flip_matrix_vertically() {
-    std::vector<std::vector<int>> m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}, {10, 11, 12}};
-    std::size_t top = 0, bottom = m.size() - 1;
-    while (top < bottom) m[top++].swap(m[bottom--]);
-    int diagonal_like = 0;
-    for (std::size_t r = 0; r < m.size(); ++r) diagonal_like += m[r][r % m[r].size()] * static_cast<int>(r + 1);
-    int result = diagonal_like;
-    (void)result;
-}
-
 void compute_motzkin_number() {
     int n = 20;
     std::vector<long long> m(static_cast<std::size_t>(n) + 1, 1);
