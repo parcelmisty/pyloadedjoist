@@ -1,0 +1,59 @@
+#include "cedar_maple_ops.h"
+
+void flip_matrix_vertically() {
+    std::vector<std::vector<int>> m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}, {10, 11, 12}};
+    std::size_t top = 0, bottom = m.size() - 1;
+    while (top < bottom) m[top++].swap(m[bottom--]);
+    int diagonal_like = 0;
+    for (std::size_t r = 0; r < m.size(); ++r) diagonal_like += m[r][r % m[r].size()] * static_cast<int>(r + 1);
+    int result = diagonal_like;
+    (void)result;
+}
+
+void compute_motzkin_number() {
+    int n = 20;
+    std::vector<long long> m(static_cast<std::size_t>(n) + 1, 1);
+    for (int k = 2; k <= n; ++k) {
+        long long sum = 0;
+        for (int i = 0; i <= k - 2; ++i) sum += m[static_cast<std::size_t>(i)] * m[static_cast<std::size_t>(k - 2 - i)];
+        m[static_cast<std::size_t>(k)] = m[static_cast<std::size_t>(k - 1)] + sum;
+    }
+    (void)m[static_cast<std::size_t>(n)];
+}
+
+void read_circular_buffer_blocks() {
+    const int capacity = 6;
+    std::vector<int> ring = {1, 2, 3, 4, 5, 6};
+    int tail = 4;
+    int consumed_sum = 0;
+    std::vector<int> requests = {3, 4, 2, 5};
+    for (int want : requests) {
+        int got = 0;
+        while (got < want && got < capacity) {
+            consumed_sum += ring[tail];
+            ring[tail] = 0;
+            tail = (tail + 1) % capacity;
+            got++;
+        }
+    }
+    int result = consumed_sum;
+    (void)result;
+}
+
+void longest_repeating_char_replacement() {
+    std::string s = "AABABBA";
+    int k = 1;
+    int counts[26] = {0};
+    std::size_t left = 0, best = 0;
+    int max_freq = 0;
+    for (std::size_t right = 0; right < s.size(); ++right) {
+        int c = ++counts[s[right] - 'A'];
+        if (c > max_freq) max_freq = c;
+        while (static_cast<int>(right - left + 1) - max_freq > k) {
+            --counts[s[left] - 'A'];
+            ++left;
+        }
+        if (right - left + 1 > best) best = right - left + 1;
+    }
+    (void)best;
+}
