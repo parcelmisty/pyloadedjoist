@@ -10,7 +10,6 @@ static void run_ops() {
     compute_motzkin_number();
     read_circular_buffer_blocks();
     longest_repeating_char_replacement();
-    flip_matrix_vertically();
     check_banker_safe_state();
 }
 

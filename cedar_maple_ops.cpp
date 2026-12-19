@@ -48,16 +48,6 @@ void longest_repeating_char_replacement() {
     (void)best;
 }
 
-void flip_matrix_vertically() {
-    std::vector<std::vector<int>> m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}, {10, 11, 12}};
-    std::size_t top = 0, bottom = m.size() - 1;
-    while (top < bottom) m[top++].swap(m[bottom--]);
-    int diagonal_like = 0;
-    for (std::size_t r = 0; r < m.size(); ++r) diagonal_like += m[r][r % m[r].size()] * static_cast<int>(r + 1);
-    int result = diagonal_like;
-    (void)result;
-}
-
 void check_banker_safe_state() {
     std::vector<std::vector<int>> allocation = {{0, 1, 0}, {2, 0, 0}, {3, 0, 2}, {2, 1, 1}, {0, 0, 2}};
     std::vector<std::vector<int>> maximum = {{7, 5, 3}, {3, 2, 2}, {9, 0, 2}, {2, 2, 2}, {4, 3, 3}};
