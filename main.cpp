@@ -13,6 +13,8 @@ static void run_ops() {
     check_banker_safe_state();
     flip_matrix_vertically();
     convert_text_uppercase();
+    compute_tetrahedral_number();
+    check_bipartite_coloring();
 }
 
 int main() {

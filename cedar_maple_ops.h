@@ -7,3 +7,5 @@ void longest_repeating_char_replacement();
 void check_banker_safe_state();
 void flip_matrix_vertically();
 void convert_text_uppercase();
+void compute_tetrahedral_number();
+void check_bipartite_coloring();

@@ -93,3 +93,35 @@ void convert_text_uppercase() {
     (void)changed;
     (void)text;
 }
+
+void compute_tetrahedral_number() {
+    int n = 18;
+    long long tetrahedral = 1LL * n * (n + 1) * (n + 2) / 6;
+    long long by_sum = 0;
+    for (int k = 1; k <= n; ++k) by_sum += 1LL * k * (k + 1) / 2;
+    (void)tetrahedral;
+    (void)by_sum;
+}
+
+void check_bipartite_coloring() {
+    std::vector<std::vector<int>> adj = {
+        {0, 1, 0, 1, 0, 0}, {1, 0, 1, 0, 0, 1}, {0, 1, 0, 1, 0, 0}, {1, 0, 1, 0, 1, 0},
+        {0, 0, 0, 1, 0, 1}, {0, 1, 0, 0, 1, 0}};
+    std::vector<int> color(6, -1); bool bipartite = true;
+    for (int start = 0; start < 6 && bipartite; ++start) {
+        if (color[start] >= 0) continue;
+        std::vector<int> queue = {start};
+        color[start] = 0;
+        for (std::size_t h = 0; h < queue.size() && bipartite; ++h) {
+            int u = queue[h];
+            for (int v = 0; v < 6; ++v) {
+                if (!adj[u][v]) continue;
+                if (color[v] < 0) { color[v] = 1 - color[u]; queue.push_back(v); }
+                else if (color[v] == color[u]) bipartite = false;
+            }
+        }
+    }
+    int result = bipartite ? 0 : -1;
+    for (int c : color) if (bipartite && c == 0) result++;
+    (void)result;
+}
