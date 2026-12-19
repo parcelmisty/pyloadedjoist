@@ -9,3 +9,5 @@ void flip_matrix_vertically();
 void convert_text_uppercase();
 void compute_tetrahedral_number();
 void check_bipartite_coloring();
+void dutch_flag_three_way();
+void test_circle_contains_circle();

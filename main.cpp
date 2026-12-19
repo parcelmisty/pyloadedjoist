@@ -15,6 +15,8 @@ static void run_ops() {
     convert_text_uppercase();
     compute_tetrahedral_number();
     check_bipartite_coloring();
+    dutch_flag_three_way();
+    test_circle_contains_circle();
 }
 
 int main() {
