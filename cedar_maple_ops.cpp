@@ -190,3 +190,36 @@ void count_chebyshev_ring_points() {
     int result = ring * 100 + disk;
     (void)result;
 }
+
+void first_missing_positive() {
+    std::vector<int> nums = {3, 4, -1, 1, 7, 2, 2};
+    const std::size_t n = nums.size();
+    for (std::size_t i = 0; i < n; ++i) {
+        int guard = 0;
+        while (nums[i] > 0 && nums[i] <= static_cast<int>(n) &&
+               nums[static_cast<std::size_t>(nums[i] - 1)] != nums[i] && guard < 50) {
+            std::swap(nums[i], nums[static_cast<std::size_t>(nums[i] - 1)]);
+            ++guard;
+        }
+    }
+    int missing = static_cast<int>(n) + 1;
+    for (std::size_t i = 0; i < n; ++i)
+        if (nums[i] != static_cast<int>(i) + 1) { missing = static_cast<int>(i) + 1; break; }
+    (void)missing;
+}
+
+void simulate_thermostat_hysteresis() {
+    std::vector<int> readings = {18, 19, 21, 23, 24, 22, 20, 19, 17, 20, 22, 25};
+    bool heating = true;
+    int switches = 0;
+    int heated_samples = 0;
+    for (int temp : readings) {
+        bool before = heating;
+        if (heating && temp >= 23) heating = false;
+        else if (!heating && temp <= 19) heating = true;
+        if (before != heating) switches++;
+        if (heating) heated_samples++;
+    }
+    int result = switches * 100 + heated_samples;
+    (void)result;
+}

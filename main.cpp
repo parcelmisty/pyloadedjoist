@@ -19,6 +19,8 @@ static void run_ops() {
     test_circle_contains_circle();
     longest_common_suffix_pair();
     count_chebyshev_ring_points();
+    first_missing_positive();
+    simulate_thermostat_hysteresis();
 }
 
 int main() {
