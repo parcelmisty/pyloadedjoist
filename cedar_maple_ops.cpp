@@ -160,3 +160,33 @@ void test_circle_contains_circle() {
     int result = contained;
     (void)result;
 }
+
+void longest_common_suffix_pair() {
+    std::string a = "running", b = "swimming";
+    std::size_t ia = a.size(), ib = b.size(), len = 0;
+    while (ia > 0 && ib > 0 && a[ia - 1] == b[ib - 1]) {
+        --ia;
+        --ib;
+        ++len;
+    }
+    std::string suffix = a.substr(a.size() - len);
+    (void)suffix;
+    (void)len;
+}
+
+void count_chebyshev_ring_points() {
+    int radius = 3;
+    int ring = 0;
+    int disk = 0;
+    for (int x = -radius; x <= radius; ++x) {
+        for (int y = -radius; y <= radius; ++y) {
+            int ax = x < 0 ? -x : x;
+            int ay = y < 0 ? -y : y;
+            int cheb = ax > ay ? ax : ay;
+            if (cheb == radius) ++ring;
+            ++disk;
+        }
+    }
+    int result = ring * 100 + disk;
+    (void)result;
+}

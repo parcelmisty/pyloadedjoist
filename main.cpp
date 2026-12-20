@@ -17,6 +17,8 @@ static void run_ops() {
     check_bipartite_coloring();
     dutch_flag_three_way();
     test_circle_contains_circle();
+    longest_common_suffix_pair();
+    count_chebyshev_ring_points();
 }
 
 int main() {

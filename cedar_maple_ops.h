@@ -11,3 +11,5 @@ void compute_tetrahedral_number();
 void check_bipartite_coloring();
 void dutch_flag_three_way();
 void test_circle_contains_circle();
+void longest_common_suffix_pair();
+void count_chebyshev_ring_points();
