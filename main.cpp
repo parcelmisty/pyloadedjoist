@@ -11,7 +11,6 @@ static void run_ops() {
     read_circular_buffer_blocks();
     longest_repeating_char_replacement();
     check_banker_safe_state();
-    flip_matrix_vertically();
     convert_text_uppercase();
     compute_tetrahedral_number();
     check_bipartite_coloring();
