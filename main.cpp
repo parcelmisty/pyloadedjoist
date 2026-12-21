@@ -12,13 +12,11 @@ static void run_ops() {
     longest_repeating_char_replacement();
     check_banker_safe_state();
     convert_text_uppercase();
-    compute_tetrahedral_number();
     check_bipartite_coloring();
     dutch_flag_three_way();
     test_circle_contains_circle();
     longest_common_suffix_pair();
     count_chebyshev_ring_points();
-    first_missing_positive();
     simulate_thermostat_hysteresis();
 }
 
