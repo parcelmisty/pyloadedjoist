@@ -20,6 +20,8 @@ static void run_ops() {
     simulate_thermostat_hysteresis();
     flip_matrix_vertically();
     compute_tetrahedral_number();
+    first_missing_positive();
+    evaluate_roman_numeral();
 }
 
 int main() {

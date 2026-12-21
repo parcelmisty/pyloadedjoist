@@ -14,3 +14,5 @@ void count_chebyshev_ring_points();
 void simulate_thermostat_hysteresis();
 void flip_matrix_vertically();
 void compute_tetrahedral_number();
+void first_missing_positive();
+void evaluate_roman_numeral();
