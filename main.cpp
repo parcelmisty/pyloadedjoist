@@ -18,6 +18,8 @@ static void run_ops() {
     longest_common_suffix_pair();
     count_chebyshev_ring_points();
     simulate_thermostat_hysteresis();
+    flip_matrix_vertically();
+    compute_tetrahedral_number();
 }
 
 int main() {
