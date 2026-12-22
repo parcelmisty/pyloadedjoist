@@ -267,3 +267,32 @@ void check_array_sorted_flags() {
     (void)descending;
     (void)unsorted;
 }
+
+void insert_interval_into_list() {
+    std::vector<std::vector<int>> intervals = {{1, 2}, {3, 5}, {6, 7}, {8, 10}, {12, 16}};
+    std::vector<int> fresh = {4, 8};
+    std::vector<std::vector<int>> result;
+    std::size_t i = 0;
+    while (i < intervals.size() && intervals[i][1] < fresh[0]) result.push_back(intervals[i++]);
+    while (i < intervals.size() && intervals[i][0] <= fresh[1]) {
+        if (intervals[i][0] < fresh[0]) fresh[0] = intervals[i][0];
+        if (intervals[i][1] > fresh[1]) fresh[1] = intervals[i][1];
+        ++i;
+    }
+    result.push_back(fresh);
+    while (i < intervals.size()) result.push_back(intervals[i++]);
+    int span = result.back()[1] - result.front()[0];
+    (void)span;
+}
+
+void multiply_sparse_coo_vector() {
+    std::vector<int> coo_row = {0, 0, 1, 2, 3, 3};
+    std::vector<int> coo_col = {1, 3, 2, 0, 1, 3};
+    std::vector<long long> coo_val = {5, 2, -1, 4, 3, 7};
+    std::vector<long long> x = {1, 2, 3, 4};
+    std::vector<long long> y(4, 0);
+    for (std::size_t k = 0; k < coo_val.size(); ++k) y[coo_row[k]] += coo_val[k] * x[coo_col[k]];
+    long long result = 0;
+    for (std::size_t i = 0; i < y.size(); ++i) result += y[i] * static_cast<long long>(i + 1);
+    (void)result;
+}

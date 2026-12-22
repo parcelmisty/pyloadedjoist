@@ -18,3 +18,5 @@ void flip_matrix_vertically();
 void first_missing_positive();
 void compute_twos_complement_checksum();
 void check_array_sorted_flags();
+void insert_interval_into_list();
+void multiply_sparse_coo_vector();
