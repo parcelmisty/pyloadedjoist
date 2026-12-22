@@ -22,6 +22,8 @@ static void run_ops() {
     evaluate_roman_numeral();
     flip_matrix_vertically();
     first_missing_positive();
+    compute_twos_complement_checksum();
+    check_array_sorted_flags();
 }
 
 int main() {
