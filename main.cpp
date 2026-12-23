@@ -26,6 +26,8 @@ static void run_ops() {
     insert_interval_into_list();
     flip_matrix_vertically();
     multiply_sparse_coo_vector();
+    absolute_diff();
+    simulate_sliding_window_maximum_deque();
 }
 
 int main() {

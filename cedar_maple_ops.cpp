@@ -296,3 +296,24 @@ void multiply_sparse_coo_vector() {
     for (std::size_t i = 0; i < y.size(); ++i) result += y[i] * static_cast<long long>(i + 1);
     (void)result;
 }
+
+void absolute_diff() {
+    int a = 41, b = 90;
+    int diff = (a > b) ? (a - b) : (b - a);
+    (void)diff;
+}
+
+void simulate_sliding_window_maximum_deque() {
+    std::vector<int> nums = {1, 3, -1, -3, 5, 3, 6, 7};
+    const int k = 3;
+    std::vector<int> candidates;
+    int sum_of_maxima = 0;
+    for (int i = 0; i < static_cast<int>(nums.size()); ++i) {
+        while (!candidates.empty() && candidates.front() <= i - k) candidates.erase(candidates.begin());
+        while (!candidates.empty() && nums[candidates.back()] <= nums[i]) candidates.pop_back();
+        candidates.push_back(i);
+        if (i >= k - 1) sum_of_maxima += nums[candidates.front()];
+    }
+    int result = sum_of_maxima;
+    (void)result;
+}
