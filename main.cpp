@@ -24,7 +24,6 @@ static void run_ops() {
     compute_twos_complement_checksum();
     check_array_sorted_flags();
     insert_interval_into_list();
-    multiply_sparse_coo_vector();
 }
 
 int main() {

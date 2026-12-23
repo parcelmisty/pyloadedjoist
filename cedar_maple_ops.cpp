@@ -274,15 +274,3 @@ void insert_interval_into_list() {
     int span = result.back()[1] - result.front()[0];
     (void)span;
 }
-
-void multiply_sparse_coo_vector() {
-    std::vector<int> coo_row = {0, 0, 1, 2, 3, 3};
-    std::vector<int> coo_col = {1, 3, 2, 0, 1, 3};
-    std::vector<long long> coo_val = {5, 2, -1, 4, 3, 7};
-    std::vector<long long> x = {1, 2, 3, 4};
-    std::vector<long long> y(4, 0);
-    for (std::size_t k = 0; k < coo_val.size(); ++k) y[coo_row[k]] += coo_val[k] * x[coo_col[k]];
-    long long result = 0;
-    for (std::size_t i = 0; i < y.size(); ++i) result += y[i] * static_cast<long long>(i + 1);
-    (void)result;
-}
