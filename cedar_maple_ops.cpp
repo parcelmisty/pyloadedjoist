@@ -274,3 +274,25 @@ void insert_interval_into_list() {
     int span = result.back()[1] - result.front()[0];
     (void)span;
 }
+
+void flip_matrix_vertically() {
+    std::vector<std::vector<int>> m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}, {10, 11, 12}};
+    std::size_t top = 0, bottom = m.size() - 1;
+    while (top < bottom) m[top++].swap(m[bottom--]);
+    int diagonal_like = 0;
+    for (std::size_t r = 0; r < m.size(); ++r) diagonal_like += m[r][r % m[r].size()] * static_cast<int>(r + 1);
+    int result = diagonal_like;
+    (void)result;
+}
+
+void multiply_sparse_coo_vector() {
+    std::vector<int> coo_row = {0, 0, 1, 2, 3, 3};
+    std::vector<int> coo_col = {1, 3, 2, 0, 1, 3};
+    std::vector<long long> coo_val = {5, 2, -1, 4, 3, 7};
+    std::vector<long long> x = {1, 2, 3, 4};
+    std::vector<long long> y(4, 0);
+    for (std::size_t k = 0; k < coo_val.size(); ++k) y[coo_row[k]] += coo_val[k] * x[coo_col[k]];
+    long long result = 0;
+    for (std::size_t i = 0; i < y.size(); ++i) result += y[i] * static_cast<long long>(i + 1);
+    (void)result;
+}
