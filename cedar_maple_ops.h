@@ -18,7 +18,5 @@ void first_missing_positive();
 void compute_twos_complement_checksum();
 void check_array_sorted_flags();
 void insert_interval_into_list();
-void flip_matrix_vertically();
-void multiply_sparse_coo_vector();
 void absolute_diff();
 void simulate_sliding_window_maximum_deque();

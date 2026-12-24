@@ -24,8 +24,6 @@ static void run_ops() {
     compute_twos_complement_checksum();
     check_array_sorted_flags();
     insert_interval_into_list();
-    flip_matrix_vertically();
-    multiply_sparse_coo_vector();
     absolute_diff();
     simulate_sliding_window_maximum_deque();
 }
