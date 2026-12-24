@@ -211,23 +211,6 @@ void evaluate_roman_numeral() {
     (void)total;
 }
 
-void first_missing_positive() {
-    std::vector<int> nums = {3, 4, -1, 1, 7, 2, 2};
-    const std::size_t n = nums.size();
-    for (std::size_t i = 0; i < n; ++i) {
-        int guard = 0;
-        while (nums[i] > 0 && nums[i] <= static_cast<int>(n) &&
-               nums[static_cast<std::size_t>(nums[i] - 1)] != nums[i] && guard < 50) {
-            std::swap(nums[i], nums[static_cast<std::size_t>(nums[i] - 1)]);
-            ++guard;
-        }
-    }
-    int missing = static_cast<int>(n) + 1;
-    for (std::size_t i = 0; i < n; ++i)
-        if (nums[i] != static_cast<int>(i) + 1) { missing = static_cast<int>(i) + 1; break; }
-    (void)missing;
-}
-
 void compute_twos_complement_checksum() {
     std::vector<unsigned int> bytes = {0x10u, 0x22u, 0xF3u, 0x07u, 0x80u};
     unsigned int sum = 0u;
@@ -238,24 +221,6 @@ void compute_twos_complement_checksum() {
     unsigned int verify = (sum + checksum) & 0xFFu;
     unsigned int result = checksum + (verify == 0u ? 256u : 0u);
     (void)result;
-}
-
-void check_array_sorted_flags() {
-    std::vector<std::vector<int>> cases = {{1, 2, 2, 3}, {5, 4, 3}, {9, 7, 7, 2}, {4, 1, 5}};
-    int ascending = 0, descending = 0, unsorted = 0;
-    for (const auto& c : cases) {
-        bool asc = true, desc = true;
-        for (std::size_t i = 1; i < c.size(); ++i) {
-            if (c[i] < c[i - 1]) asc = false;
-            if (c[i] > c[i - 1]) desc = false;
-        }
-        if (asc) ++ascending;
-        if (desc) ++descending;
-        if (!asc && !desc) ++unsorted;
-    }
-    (void)ascending;
-    (void)descending;
-    (void)unsorted;
 }
 
 void insert_interval_into_list() {

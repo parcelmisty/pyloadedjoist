@@ -20,9 +20,7 @@ static void run_ops() {
     simulate_thermostat_hysteresis();
     compute_tetrahedral_number();
     evaluate_roman_numeral();
-    first_missing_positive();
     compute_twos_complement_checksum();
-    check_array_sorted_flags();
     insert_interval_into_list();
     absolute_diff();
     simulate_sliding_window_maximum_deque();
