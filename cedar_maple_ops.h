@@ -18,5 +18,4 @@ void compute_twos_complement_checksum();
 void insert_interval_into_list();
 void absolute_diff();
 void simulate_sliding_window_maximum_deque();
-void flip_matrix_vertically();
 void first_missing_positive();
