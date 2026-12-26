@@ -19,5 +19,4 @@ void insert_interval_into_list();
 void absolute_diff();
 void simulate_sliding_window_maximum_deque();
 void first_missing_positive();
-void flip_matrix_vertically();
 void check_array_sorted_flags();

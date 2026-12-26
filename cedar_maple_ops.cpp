@@ -278,16 +278,6 @@ void first_missing_positive() {
     (void)missing;
 }
 
-void flip_matrix_vertically() {
-    std::vector<std::vector<int>> m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}, {10, 11, 12}};
-    std::size_t top = 0, bottom = m.size() - 1;
-    while (top < bottom) m[top++].swap(m[bottom--]);
-    int diagonal_like = 0;
-    for (std::size_t r = 0; r < m.size(); ++r) diagonal_like += m[r][r % m[r].size()] * static_cast<int>(r + 1);
-    int result = diagonal_like;
-    (void)result;
-}
-
 void check_array_sorted_flags() {
     std::vector<std::vector<int>> cases = {{1, 2, 2, 3}, {5, 4, 3}, {9, 7, 7, 2}, {4, 1, 5}};
     int ascending = 0, descending = 0, unsorted = 0;
