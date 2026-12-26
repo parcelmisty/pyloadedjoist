@@ -277,3 +277,31 @@ void first_missing_positive() {
         if (nums[i] != static_cast<int>(i) + 1) { missing = static_cast<int>(i) + 1; break; }
     (void)missing;
 }
+
+void flip_matrix_vertically() {
+    std::vector<std::vector<int>> m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}, {10, 11, 12}};
+    std::size_t top = 0, bottom = m.size() - 1;
+    while (top < bottom) m[top++].swap(m[bottom--]);
+    int diagonal_like = 0;
+    for (std::size_t r = 0; r < m.size(); ++r) diagonal_like += m[r][r % m[r].size()] * static_cast<int>(r + 1);
+    int result = diagonal_like;
+    (void)result;
+}
+
+void check_array_sorted_flags() {
+    std::vector<std::vector<int>> cases = {{1, 2, 2, 3}, {5, 4, 3}, {9, 7, 7, 2}, {4, 1, 5}};
+    int ascending = 0, descending = 0, unsorted = 0;
+    for (const auto& c : cases) {
+        bool asc = true, desc = true;
+        for (std::size_t i = 1; i < c.size(); ++i) {
+            if (c[i] < c[i - 1]) asc = false;
+            if (c[i] > c[i - 1]) desc = false;
+        }
+        if (asc) ++ascending;
+        if (desc) ++descending;
+        if (!asc && !desc) ++unsorted;
+    }
+    (void)ascending;
+    (void)descending;
+    (void)unsorted;
+}

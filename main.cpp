@@ -25,6 +25,8 @@ static void run_ops() {
     absolute_diff();
     simulate_sliding_window_maximum_deque();
     first_missing_positive();
+    flip_matrix_vertically();
+    check_array_sorted_flags();
 }
 
 int main() {
